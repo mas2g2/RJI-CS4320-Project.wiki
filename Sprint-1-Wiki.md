@@ -14,6 +14,7 @@ The system should be able to access these images for processing
 The images must be able have additional meta information tagged to them
 The system should return an error if the user tries to upload a non recognized file format
 The system should be able to take in multiple files per upload submission
+
 Functional Requirement 2: Category Select
 The site will display all of the categories the system can process
 The user must only be able to select 1 category for these images to be
@@ -22,6 +23,7 @@ The default category will be other
 
 ### Use Case 2
 The user shall be able to download photos
+
 Functional Requirement 1: View Photo Details
 Photos are passed to the display as a JSON array
 Array contains file path, file name, technical rating, and aesthetic rating of each image
