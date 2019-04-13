@@ -1,7 +1,7 @@
-1.)
+# 1.)
     Deployment Environment: 3.17.206.109
 
-2.)
+# 2.)
     Technical Requirements
 
 ### Use Case 1
@@ -51,20 +51,21 @@ Functional Requirement 3: Remove/Hide images that did not achieve minimum rating
 The system will compare the rating that each image received with the rating that was specified by the user and it will hide images that failed to achieve the minimum rating. 
 
 
-3.)
+# 3.)
+
 ![ERD Diagram](https://raw.githubusercontent.com/mas2g2/RJI-CS4320-Project/master/PhotoFilterSystem(2).jpg)
 
-4.) 
-    Use Case 1: Upload Images to Server
+# 4.) 
+    ### Use Case 1: Upload Images to Server
 The user needs to submit an image into the system from the system homepage, since we are implementing our project as a web application we would need to use a form HTML element which will collect the image. This file is then submitted to the ‘/rating/’ route via POST method. The python flask backend verifies it has received a post request and reads the files submitted to the form, if any exist. The submitted photos are appended with a random integer at the end to avoid files with the same name and the photos are moved to specified storage on the server. Photo records are then saved to the database that take the filename and filepath inputs. 
 
-Use Case 2: Submit Images to Rating System
+    ### Use Case 2: Submit Images to Rating System
 These .jpg photos are then submitted to the neural network image assessment system. The rating system outputs a json array that contains the technical and aesthetic rating of each photo. These ratings are then added to the Photo records in the database and a JSON array that contains the file path, filename, and ratings of each file is passed to the ‘/photoGallery/’ template. For this task, the system will require: HTML, Python, MySQL, an image, a web server.
 
-Use Case 3: Download Images
+    ### Use Case 3: Download Images
 The photo gallery template will dynamically load the images that are passed to it from the json object created on the backend after receiving the photo ratings. In the case of a large number of files being submitted, batches of files are loaded to the page via AJAX. The photos are displayed in a grid fashion. From here, the user will be be able to download images. A user can click an image to view more details about it or click each photo’s download button to download individually. The user also has the option to select all the photos to download via a checkbox. For this task the system will require: JavaScript, HTML, Python, an image, and a web server
 
-Use Case 4: Filtering Images
+    ### Use Case 4: Filtering Images
 The user will be able to filter the images based on their ratings. The user can sort by aesthetic and technical ratings in descending and ascending order. Additionally, the user can filter the displayed results by selecting an image rating range 1-10 on both measures. For this task the system will require HTML and JavaScript.
 
 Flask is used to handle backend functionality for our web application. This includes database connectivity, form processing, running the image assessment, web access, routing and the dynamic loading of web pages. File structure is has split html files into a templates directory. JavaScript and CSS has been organized in a static items directory.
