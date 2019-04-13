@@ -72,3 +72,9 @@ Flask is used to handle backend functionality for our web application. This incl
 
 5.)
     [mySQL Schema](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/schema.sql)
+
+
+6.)
+# input file/folder of photos
+# output json array of photo data
+def rating_photos():
