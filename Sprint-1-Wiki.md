@@ -1,7 +1,7 @@
-# 1.)
+## 1.)
     Deployment Environment: 3.17.206.109
 
-# 2.)
+## 2.)
     Technical Requirements
 
 ### Use Case 1
@@ -51,11 +51,11 @@ Functional Requirement 3: Remove/Hide images that did not achieve minimum rating
 The system will compare the rating that each image received with the rating that was specified by the user and it will hide images that failed to achieve the minimum rating. 
 
 
-# 3.)
+## 3.)
 
 ![ERD Diagram](https://raw.githubusercontent.com/mas2g2/RJI-CS4320-Project/master/PhotoFilterSystem(2).jpg)
 
-# 4.) 
+## 4.) 
     ### Use Case 1: Upload Images to Server
 The user needs to submit an image into the system from the system homepage, since we are implementing our project as a web application we would need to use a form HTML element which will collect the image. This file is then submitted to the ‘/rating/’ route via POST method. The python flask backend verifies it has received a post request and reads the files submitted to the form, if any exist. The submitted photos are appended with a random integer at the end to avoid files with the same name and the photos are moved to specified storage on the server. Photo records are then saved to the database that take the filename and filepath inputs. 
 
@@ -70,11 +70,11 @@ The user will be able to filter the images based on their ratings. The user can 
 
 Flask is used to handle backend functionality for our web application. This includes database connectivity, form processing, running the image assessment, web access, routing and the dynamic loading of web pages. File structure is has split html files into a templates directory. JavaScript and CSS has been organized in a static items directory.
 
-5.)
+##5.)
     [mySQL Schema](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/schema.sql)
 
 
-7.)
+##7.)
 // input file/folder of photos
 
 // output json array of photo data
@@ -82,17 +82,17 @@ Flask is used to handle backend functionality for our web application. This incl
 def rating_photos():
 
 
-8.)
+##8.)
 
 3.17.206.109
 
 
-9.)
+##9.)
 
 Bootstrap Framework, JavaScript, Image Assessment Repo and Python Flask
 
 
-10.)
+##10.)
 
 Bootstrap Framework: getbootstrap.com 
 
@@ -103,6 +103,6 @@ Image Assessment Repo: https://github.com/idealo/image-quality-assessment
 JavaScript: https://www.w3schools.com/js/
 
 
-11.)
+##11.)
 
 All resources are readily available.
