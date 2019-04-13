@@ -74,7 +74,35 @@ Flask is used to handle backend functionality for our web application. This incl
     [mySQL Schema](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/schema.sql)
 
 
-6.)
+7.)
 // input file/folder of photos
+
 // output json array of photo data
+
 def rating_photos():
+
+
+8.)
+
+3.17.206.109
+
+
+9.)
+
+Bootstrap Framework, JavaScript, Image Assessment Repo and Python Flask
+
+
+10.)
+
+Bootstrap Framework: getbootstrap.com 
+
+Flask: http://flask.pocoo.org/
+
+Image Assessment Repo: https://github.com/idealo/image-quality-assessment
+
+JavaScript: https://www.w3schools.com/js/
+
+
+11.)
+
+All resources are readily available.
