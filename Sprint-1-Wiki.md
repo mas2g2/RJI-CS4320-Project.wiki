@@ -75,6 +75,6 @@ Flask is used to handle backend functionality for our web application. This incl
 
 
 6.)
-# input file/folder of photos
-# output json array of photo data
+// input file/folder of photos
+// output json array of photo data
 def rating_photos():
