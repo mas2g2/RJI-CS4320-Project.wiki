@@ -50,3 +50,9 @@ The user will be able to specify a rating that each image must have, in an input
 Functional Requirement 3: Remove/Hide images that did not achieve minimum rating
 The system will compare the rating that each image received with the rating that was specified by the user and it will hide images that failed to achieve the minimum rating. 
 
+
+3.)
+![ERD Diagram](https://raw.githubusercontent.com/mas2g2/RJI-CS4320-Project/master/PhotoFilterSystem(2).jpg)
+
+4.) 
+
