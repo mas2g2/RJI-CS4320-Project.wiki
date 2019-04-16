@@ -106,20 +106,17 @@ def rating_photos():
 1. [Home View](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/templates/home.html)
 2. [Login View](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/templates/login.html)
 3. [Photo Gallery View](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/templates/photoGallery.html)
+4. [Styling and JS Files](https://github.com/mas2g2/RJI-CS4320-Project/tree/master/static)
 
 
 ### Model Files (Database Access)
 
-1. first one
-2. second one
-3. etc
+1. [Database Access File](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/app.py)
 
 
 ### Controller Files (API or other)
 
-1. first one 
-2. second one
-3. etc. 
+1. [Routing and Back-end Controller File](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/app.py)
 
 ## Describe languages you need to use, and any gaps in skills on your team. 
 HTML, JavaScript, CSS, mySQL, Python
