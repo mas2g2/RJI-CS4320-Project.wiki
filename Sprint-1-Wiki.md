@@ -103,9 +103,9 @@ def rating_photos():
 
 ### User Interface Files
 
-1. first one
-2. second one
-3. etc.
+1. [Home View](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/templates/home.html)
+2. [Login View](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/templates/login.html)
+3. [Photo Gallery View](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/templates/photoGallery.html)
 
 
 ### Model Files (Database Access)
