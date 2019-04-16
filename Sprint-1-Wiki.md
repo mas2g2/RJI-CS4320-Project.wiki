@@ -82,11 +82,11 @@ The user will be able to filter the images based on their ratings. The user can 
 
 Flask is used to handle backend functionality for our web application. This includes database connectivity, form processing, running the image assessment, web access, routing and the dynamic loading of web pages. File structure is has split html files into a templates directory. JavaScript and CSS has been organized in a static items directory.
 
-##5.)
+## 5.)
     [mySQL Schema](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/schema.sql)
 
 
-##7.)
+## 7.)
 // input file/folder of photos
 
 // output json array of photo data
@@ -94,17 +94,17 @@ Flask is used to handle backend functionality for our web application. This incl
 def rating_photos():
 
 
-##8.)
+## 8.)
 
 3.17.206.109
 
 
-##9.)
+## 9.)
 
 Bootstrap Framework, JavaScript, Image Assessment Repo and Python Flask
 
 
-##10.)
+## 10.)
 
 Bootstrap Framework: getbootstrap.com 
 
@@ -115,6 +115,6 @@ Image Assessment Repo: https://github.com/idealo/image-quality-assessment
 JavaScript: https://www.w3schools.com/js/
 
 
-##11.)
+## 11.)
 
 All resources are readily available.
