@@ -99,29 +99,7 @@ def rating_photos():
 3.17.206.109
 
 
-## 9.)
-
-Bootstrap Framework, JavaScript, Image Assessment Repo and Python Flask
-
-
-## 10.)
-
-Bootstrap Framework: getbootstrap.com 
-
-Flask: http://flask.pocoo.org/
-
-Image Assessment Repo: https://github.com/idealo/image-quality-assessment
-
-JavaScript: 
-
-
-## 11.)
-
-All resources are readily available.
-
-
-
-## Files that are stubbed out in your repository, with comments about the use cases they are connected to. These sections may not all exist for the Zephyr project teams. Simply explain them as best you can. 
+## Files that are stubbed out in your repository, with comments about the use cases they are connected to.
 
 ### User Interface Files
 
@@ -144,7 +122,7 @@ All resources are readily available.
 3. etc. 
 
 ## Describe languages you need to use, and any gaps in skills on your team. 
-
+HTML, JavaScript, CSS, mySQL, Python
 1. HTML
     - used to display content on pages
     - saved as templates for flask
@@ -175,4 +153,4 @@ All resources are readily available.
     - used for login and photo submissions
     - w3schools is our guide
     - everyone on the team is comfortable with this language
-    - https://www.w3schools.com/mysql/
+    - https://www.w3schools.com/sql/
