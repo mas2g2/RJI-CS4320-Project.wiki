@@ -150,8 +150,12 @@ All resources are readily available.
     - saved as templates for flask
     - w3schools is our guide
     - everyone is familiar with this language
-2. second language 
-    - how you will use examples or learn what you need
+2. JavaScript 
+    - used to make pages interactive
+    - ex.) slideshows, buttons, hamburger menu, etc.
+    - w3schools is our guide
+    - everyone is familiar with this language
+    - saved in flask as in the static items folder
 3. Skill gaps, if any, otherwise specify who is doing what
     - name
     - name
