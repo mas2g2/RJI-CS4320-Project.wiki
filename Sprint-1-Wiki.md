@@ -1,7 +1,6 @@
 * 1.) Deployment Environment [LINK TO EC2](http://3.17.206.109/)
 
-## 2.)
-    Technical Requirements
+* 2.) Technical Requirements
 
 ### Use Case 1
 The user can upload images to the site
