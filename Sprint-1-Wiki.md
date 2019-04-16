@@ -1,4 +1,4 @@
-* 1.) Deployment Environment [LINK TO EC2](3.17.206.109)
+* 1.) Deployment Environment [LINK TO EC2](http://3.17.206.109/)
 
 ## 2.)
     Technical Requirements
