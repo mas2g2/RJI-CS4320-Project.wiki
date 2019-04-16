@@ -156,7 +156,8 @@ All resources are readily available.
     - w3schools is our guide
     - everyone is familiar with this language
     - saved in flask as in the static items folder
-3. Skill gaps, if any, otherwise specify who is doing what
-    - name
-    - name
-    - skill gap 
+3. CSS
+    - used to stylize content on all of our pages
+    - saved in flask as in the static items folder
+    - w3schools is our guide
+    - everyone is familiar with this language
