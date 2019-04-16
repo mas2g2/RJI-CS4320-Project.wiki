@@ -112,7 +112,7 @@ Flask: http://flask.pocoo.org/
 
 Image Assessment Repo: https://github.com/idealo/image-quality-assessment
 
-JavaScript: https://www.w3schools.com/js/
+JavaScript: 
 
 
 ## 11.)
@@ -150,23 +150,29 @@ All resources are readily available.
     - saved as templates for flask
     - w3schools is our guide
     - everyone is familiar with this language
+    - https://www.w3schools.com/html/
 2. JavaScript 
     - used to make pages interactive
     - ex.) slideshows, buttons, hamburger menu, etc.
     - w3schools is our guide
     - everyone is familiar with this language
     - saved in flask as in the static items folder
+    - https://www.w3schools.com/js/
 3. CSS
     - used to stylize content on all of our pages
     - saved in flask as in the static items folder
     - w3schools is our guide
     - everyone is familiar with this language
+    - https://www.w3schools.com/css/
 4. Python
     - used for our back-end services and to run image assessment
     - w3schools and flask.com are our guides
     - only two members of our team are comfortable with flask and python
+    - https://www.w3schools.com/python/
+    - http://flask.pocoo.org/
 5. mySql
     - used to store user and photo information
     - used for login and photo submissions
     - w3schools is our guide
     - everyone on the team is comfortable with this language
+    - https://www.w3schools.com/mysql/
