@@ -165,3 +165,8 @@ All resources are readily available.
     - used for our back-end services and to run image assessment
     - w3schools and flask.com are our guides
     - only two members of our team are comfortable with flask and python
+5. mySql
+    - used to store user and photo information
+    - used for login and photo submissions
+    - w3schools is our guide
+    - everyone on the team is comfortable with this language
