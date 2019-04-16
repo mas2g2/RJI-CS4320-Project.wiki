@@ -2,9 +2,9 @@
 
 2. Technical Requirements
 
-### Use Case 1
-The user can upload images to the site
-The user can select what category these images are
+     * Use Case 1
+     The user can upload images to the site
+     The user can select what category these images are
 
 ### Functional Requirement 1: Uploading Images
 
