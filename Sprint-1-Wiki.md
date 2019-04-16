@@ -145,8 +145,11 @@ All resources are readily available.
 
 ## Describe languages you need to use, and any gaps in skills on your team. 
 
-1. first language 
-    - how you will use examples or learn what you need
+1. HTML
+    - used to display content on pages
+    - saved as templates for flask
+    - w3schools is our guide
+    - everyone is familiar with this language
 2. second language 
     - how you will use examples or learn what you need
 3. Skill gaps, if any, otherwise specify who is doing what
