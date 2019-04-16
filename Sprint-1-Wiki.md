@@ -1,5 +1,4 @@
-* 1.)
-*     Deployment Environment: 3.17.206.109
+* 1.) Deployment Environment 3.17.206.109
 
 ## 2.)
     Technical Requirements
