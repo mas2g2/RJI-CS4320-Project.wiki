@@ -161,3 +161,7 @@ All resources are readily available.
     - saved in flask as in the static items folder
     - w3schools is our guide
     - everyone is familiar with this language
+4. Python
+    - used for our back-end services and to run image assessment
+    - w3schools and flask.com are our guides
+    - only two members of our team are comfortable with flask and python
