@@ -1,6 +1,6 @@
 # Sprint 2 Wiki
 ## ERD Diagran
-[!alt text] (https://github.com/mas2g2/RJI-CS4320-Project/blob/master/PhotoFilterSystem(1).png)
+![alt text] (https://github.com/mas2g2/RJI-CS4320-Project/blob/master/PhotoFilterSystem(1).png)
 ## For Use Case 1, uploading/submitting images to the server:
 
 Input: folder of images or single image file
