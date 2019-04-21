@@ -76,8 +76,8 @@ n to select all the photos to download via a checkbox.
    
     @app.route('/photoGallery/')
     def photo_gallery():
-        user_id = request.cookies.get('loggedInUser')
-        if user_id:
+    user_id = request.cookies.get('loggedInUser')
+    if user_id:
     // run each file individually, batch too slow        
 
         userPhotosQuery = "SELECT * FROM Photo WHERE user_id="+ user_id
