@@ -104,8 +104,7 @@ System requirements include: Flask, Python, HTML
                 userPhotosQueryResults = mycursor.fetchall()
                 for photo in userPhotosQueryResults:
                     print(photo[1])
-                    myCommand = "cd image-quality-assessment; ./predict --docker-image nima-cpu --base-model-name   MobileNet --weights-file /home/ubuntu/image-quality-assess
-ment/models/MobileNet/weights_mobilenet_aesthetic_0.07.hdf5 --image-source " + photo[1]
+                    myCommand = "cd image-quality-assessment; ./predict --docker-image nima-cpu --base-model-name   MobileNet --weights-file /home/ubuntu/image-quality-assessment/models/MobileNet/weights_mobilenet_aesthetic_0.07.hdf5 --image-source " + photo[1]
                     print(myCommand)
                     subprocess_cmd(myCommand)
 
