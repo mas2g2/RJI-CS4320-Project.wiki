@@ -17,7 +17,8 @@ System requirements include: Flask, Python, HTML
  input: image or image folder
  output: json array with technical and aesthetic rating of each picture
  These .jpg photos are then submitted to the neural network image assessment system after the user uploads the image in the home page and clicks Rate Photos.   The rating system outputs a json array that contains the aesthetic rating of each photo. These ratings are then added to the Photo records in the database and a JSON array that contains the file path, filename, and ratings of each file is passed to the ‘/photoGallery/’ template. 
-def rating_photos():
+
+    def rating_photos():
 
     // TODO set interval action that will check how old a photo is and delete old ones
     try:
