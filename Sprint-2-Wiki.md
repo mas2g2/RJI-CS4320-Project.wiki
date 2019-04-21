@@ -14,7 +14,6 @@ The user needs to submit an image into the system from the system homepage, sinc
 System requirements include: Flask, Python, HTML
 
 ## For Use Case 2, rating images:
- USE CASE 2
 
  input: image or image folder
 
