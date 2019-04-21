@@ -1,6 +1,8 @@
 # Sprint 2 Wiki
 ## For Use Case 1, uploading/submitting images to the server:
+
 Input: folder of images or single image file
+
 Output: new record created in database and file saved to server
 The user needs to submit an image into the system from the system homepage, since we are implementing our project as a web application we would need to use a form HTML element which will collect the image. This file is then submitted to the ‘/rating/’ route via POST method. The python flask backend verifies it has received a post request and reads the files submitted to the form, if any exist. The submitted photos are appended with a random integer at the end to avoid files with the same name and the photos are moved to specified storage on the server. Photo records are then saved to the database that take the filename and filepath inputs.
 
