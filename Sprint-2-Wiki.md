@@ -97,6 +97,8 @@ System requirements include: Flask, Python, HTML
  output: json array with technical and aesthetic rating of each picture
 
  These .jpg photos are then submitted to the neural network image assessment system after the user uploads the image in the home page and clicks Rate Photos.   The rating system outputs a json array that contains the aesthetic rating of each photo. These ratings are then added to the Photo records in the database and a JSON array that contains the file path, filename, and ratings of each file is passed to the ‘/photoGallery/’ template. 
+
+
                userPhotosQuery = "SELECT * FROM Photo WHERE user_id="+ user_id
                 mycursor.execute(userPhotosQuery)
                 userPhotosQueryResults = mycursor.fetchall()
