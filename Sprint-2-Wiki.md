@@ -10,18 +10,7 @@ The user needs to submit an image into the system from the system homepage, sinc
     def allowed_file(filename):
         return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSION
-           
-System requirements include: Flask, Python, HTML
-
-## For Use Case 2, rating images:
-
- input: image or image folder
-
- output: json array with technical and aesthetic rating of each picture
-
- These .jpg photos are then submitted to the neural network image assessment system after the user uploads the image in the home page and clicks Rate Photos.   The rating system outputs a json array that contains the aesthetic rating of each photo. These ratings are then added to the Photo records in the database and a JSON array that contains the file path, filename, and ratings of each file is passed to the ‘/photoGallery/’ template. 
-
-    def rating_photos():
+     def rating_photos():
 
     // TODO set interval action that will check how old a photo is and delete old ones
     try:
@@ -60,7 +49,121 @@ System requirements include: Flask, Python, HTML
                         file.save(absoluteFilepath)
                         try:
                             user_id = request.cookies.get('loggedInUser')
+                            sql = "INSERT INTO Photo (filepath, user_id) VALUES (%s, %s)"
+                            val = (absoluteFilepath, user_id)
+                            mycursor.execute(sql, val)
+                            mydb.commit()
+                            filePathList.append(absoluteFilepath)
+
+                        except Exception as e:
+                            print(e);
+                            error = 'Unable to Upload Photos'
+                            return render_template('home.html', error = error)
+
+                # convert all files to lower-case .jpg
+                #
+                userPhotosQuery = "SELECT * FROM Photo WHERE user_id="+ user_id
+                mycursor.execute(userPhotosQuery)
+                userPhotosQueryResults = mycursor.fetchall()
+
+
+
+                for photo in userPhotosQueryResults:
+                    originalFileName = photo[1]
+                    if originalFileName[-3:] == "JPG":
+                        # change file type to jpg
+                        # this assumes 3 char at end are file type
+                        im = Image.open(photo[1])
+                        filename = photo[1]
+                        filename = filename[:-3]
+                        filename += "jpg"
+                        rgb_im = im.convert('RGB')
+                        rgb_im.save(filename)
+                        os.remove(photo[1])
+
+                        # update record in database to jpg
+                        sql = "UPDATE Photo SET filepath = '" + filename + "' WHERE filepath LIKE '" + photo[1] + "'"
+                        mycursor.execute(sql)
+                        mydb.commit()
+                    elif originalFileName != "jpg":
+                        pass
+           
+System requirements include: Flask, Python, HTML
+
+## For Use Case 2, rating images:
+
+ input: image or image folder
+
+ output: json array with technical and aesthetic rating of each picture
+
+ These .jpg photos are then submitted to the neural network image assessment system after the user uploads the image in the home page and clicks Rate Photos.   The rating system outputs a json array that contains the aesthetic rating of each photo. These ratings are then added to the Photo records in the database and a JSON array that contains the file path, filename, and ratings of each file is passed to the ‘/photoGallery/’ template. 
+               userPhotosQuery = "SELECT * FROM Photo WHERE user_id="+ user_id
+                mycursor.execute(userPhotosQuery)
+                userPhotosQueryResults = mycursor.fetchall()
+                for photo in userPhotosQueryResults:
+                    print(photo[1])
+                    myCommand = "cd image-quality-assessment; ./predict --docker-image nima-cpu --base-model-name   MobileNet --weights-file /home/ubuntu/image-quality-assess
+ment/models/MobileNet/weights_mobilenet_aesthetic_0.07.hdf5 --image-source " + photo[1]
+                    print(myCommand)
+                    subprocess_cmd(myCommand)
+
+                return redirect('/photoGallery/')
+        else:
+            return redirect('/login/')
+
+
+
+    except Exception as e:
+
+        print(e);
+        return redirect('/')
+
+
 For this task, the system will require: HTML, Python, MySQL, an image or a folder, a web server  and Flask.
+The system will also require the following code for performing predictions, this code can be found in the repository idealo/image-quality-assessment in the directory src/evaluater/predict.py:
+
+         def predict(model, data_generator):
+    return model.predict_generator(data_generator, workers=8, use_multiprocessing=True, verbose=1)
+
+
+    def main(base_model_name, weights_file, image_source, predictions_file, img_format='jpg'):
+    print(weights_file)
+    # load samples
+    if os.path.isfile(image_source):
+        image_dir, samples = image_file_to_json(image_source)
+    else:
+        image_dir = image_source
+        samples = image_dir_to_json(image_dir, img_type='jpg')
+
+    # build model and load weights
+    nima = Nima(base_model_name, weights=None)
+    nima.build()
+    nima.nima_model.load_weights(weights_file)
+
+    # initialize data generator
+    data_generator = TestDataGenerator(samples, image_dir, 64, 10, nima.preprocessing_function(),
+                                       img_format=img_format)
+
+    # get predictions
+
+    predictions = predict(nima.nima_model, data_generator)
+
+    # calc mean scores and add to samples
+    for i, sample in enumerate(samples):
+        sample['mean_score_prediction'] = calc_mean_score(predictions[i])
+
+    myJson = json.loads(json.dumps(samples, indent=2))
+    #print(myJson)
+    #print("hello")
+    # TODO set up read_db_config
+
+
+    for photo in myJson:
+        print(photo['image_id'])
+        sql = "UPDATE Photo SET aesthetic_rating = " + str(photo['mean_score_prediction']) + " WHERE filepath LIKE '%" + photo['image_id'] + "%'"
+        mycursor.execute(sql)
+        mydb.commit()
+        
 
 ## For Use Case 3, download images:
 Every Image will have a download button around it which will  allow the user to download the image
