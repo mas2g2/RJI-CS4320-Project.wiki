@@ -1,4 +1,4 @@
-# Sprint 2 Wiki
+
 ## ERD Diagram
 ![alt text](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/PhotoFilterSystem(1).png)
 
