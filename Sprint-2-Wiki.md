@@ -167,8 +167,6 @@ The system will also require the following code for performing predictions, this
         sql = "UPDATE Photo SET aesthetic_rating = " + str(photo['mean_score_prediction']) + " WHERE filepath LIKE '%" + photo['image_id'] + "%'"
         mycursor.execute(sql)
         mydb.commit()
-        
-As the system currently works, after each image is rated, the image file path and the rating are stored in the database, and the user will be directed to the photo gallery web page, but the images that were uploaded to the server will not be displayed. With the rating.
 
 
 ## For Use Case 3, download images:
@@ -200,6 +198,10 @@ n to select all the photos to download via a checkbox.
         return redirect("/login/")
 
 For this task the system will require: JavaScript, HTML, Python, an image or an image folder, and a web server
+
+
+        
+As the system currently works, after each image is rated, the image file path and the rating are stored in the database, and the user will be directed to the photo gallery web page, but the images that were uploaded to the server will not be displayed. With the rating.
 
 ## For Use Case 4 filtering and sorting through images based on rating:
 Detects which fashion to filter/sort, such as descending/ascending rating, rating zone, etc.
