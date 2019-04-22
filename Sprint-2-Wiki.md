@@ -237,9 +237,7 @@ input: mousedown
 
 output: download to client's machine
 
-The photo gallery template will dynamically load the images that are passed to it from the json object created on the backend after receiving the photo ratings. In the case of a large number of files being submitted, batches of files are loaded to the page via AJAX. The photos are displayed in a grid fashion. From here, the user will be be
-able to download images. A user can click an image to view more details about it or click each photo’s download button to download individually. The user also has the optio
-n to select all the photos to download via a checkbox. 
+The photo gallery template will dynamically load the images that are passed to it from the json array created on the back-end after receiving the photo ratings. In the case of a large number of files being submitted, we dynamically load the photos to the display as the user scrolls down, via lazy loading. The photos are displayed in a grid fashion. From here, the user will be be able to download images. A user can click an image's button to view more details about it or click each photo to download individually. 
    
     @app.route('/photoGallery/')
     def photo_gallery():
