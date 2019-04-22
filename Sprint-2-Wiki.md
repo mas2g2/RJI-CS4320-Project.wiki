@@ -306,5 +306,4 @@ Detects which fashion to filter/sort, such as descending/ascending rating, ratin
 
  output: updates displayed photo order
 
- The user will be able to filter the images based on their ratings. The user can sort by aesthetic and technical ratings in descending and ascending order. Additionally, the user can filter the displayed results by selecting an image rating range 1-10 on both measures. 
-For this task the system will require HTML and JavaScript.
+The user will be able to filter the images based on their ratings. Specifically, the user can filter the displayed results by selecting a minimum rating. Photos that are below the threshold are hidden from the display. For this task the system will require HTML and JavaScript.
