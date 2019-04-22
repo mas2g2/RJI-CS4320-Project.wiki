@@ -309,6 +309,12 @@ Detects which fashion to filter/sort, such as descending/ascending rating, ratin
 The user will be able to filter the images based on their ratings. Specifically, the user can filter the displayed results by selecting a minimum rating. Photos that are below the threshold are hidden from the display. For this task the system will require HTML and JavaScript.
 
 
-## Technical Challenges
-
-Uploading file types other than .jpg required installing Pillow to help convert .JPG types to .jpg. We needed .jpg file types, because that was the only type that the image quality assessment network accepted. We also had trouble accessing the output of the assessment network. We tried writing to a reference file, but this was unsuccessful since the code was running in a contained directory inside of a docker image. We came to the solution to have the network write to our database from within the docker image. To do this, we had to edit the docker configuration file to install mysql-connector when the image is initialized. We had later issues accessing our updated Photo records from the database. We found that we were not properly closing our connections to our mysql database, which led to inaccurate data being read. Another issue was encountered passing the photo array json to the photoGallery.html. We used json.dumps() but forgot to utilize json.loads() subsequently. Another problem was encountered deleting user photos from the server, which was found to be a problem reformatting the images. Accidentily, we were trying to convert .jpg files to .jpg which led to the creation of directories.
+### Unit tests:
+1. Upload Images/folder
+- Clicking 'Upload Photos' button which appears in the homepage home.html, sliding bar towards select directory or select files to choose what will be uploaded to the system and click Browse to select files/folder that will be uploaded and check the database table Photo under column file path to see if the images were uploaded to the system successfully.
+2. Rating Images
+- After file(s)/folder has been selected for upload click 'Rate Photos' button to check if the system redirects the user to the photoGallery.html file where the photos are displaying. To check if the images were rated, check the database table Photo under column aesthetic ratings to see if the images were rated.
+3. Download Images
+- Click an image to see if a download is in progress
+4. Filtering and sorting images by rating
+- On the top of the photoGallery.html page, specify a minimum rating and then see if the images that received less than the specified rating are not displaying in the web page anymore.
