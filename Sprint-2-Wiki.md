@@ -69,7 +69,7 @@ Input: folder of images or image file(s)
 
 Output: new record created in database and file saved to server
 
-The user needs to submit an image, image folder, or multiple images into the system from the system homepage. Since we are implementing our project as a web application we use two form HTML elements which will collect the image file(s) and/or an image folder. These files are then submitted to the ‘/rating/’ route via POST method. The python flask back-end verifies it has received a post request and reads the files submitted to the form, if any exist. We check for a good file name. Before the files are uploaded in full, all the user's previously uploaded files are deleted from the database and server. Files of type .JPG are converted to .jpg files. Photo records are then saved to the database that take the filename and filepath inputs.
+The user needs to submit an image, image folder, or multiple images into the system from the system homepage. We check for logged-in user. Since we are implementing our project as a web application we use two form HTML elements which will collect the image file(s) and/or an image folder. These files are then submitted to the ‘/rating/’ route via POST method. The python flask back-end verifies it has received a post request and reads the files submitted to the form, if any exist. We check for a good file name. Before the files are uploaded in full, all the user's previously uploaded files are deleted from the database and server. Photo records are then saved to the database that take the filename and filepath inputs. Files of type .JPG are converted to .jpg files.
 
     def allowed_file(filename):
         return '.' in filename and \
