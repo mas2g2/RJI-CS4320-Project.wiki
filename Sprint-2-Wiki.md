@@ -4,11 +4,11 @@
 
 ## For Use Case 1, uploading/submitting images to the server:
 
-Input: folder of images or single image file
+Input: folder of images or image file(s)
 
 Output: new record created in database and file saved to server
 
-The user needs to submit an image into the system from the system homepage, since we are implementing our project as a web application we would need to use a form HTML element which will collect the image. This file is then submitted to the ‘/rating/’ route via POST method. The python flask backend verifies it has received a post request and reads the files submitted to the form, if any exist. The submitted photos are appended with a random integer at the end to avoid files with the same name and the photos are moved to specified storage on the server. Photo records are then saved to the database that take the filename and filepath inputs.
+The user needs to submit an image into the system from the system homepage, since we are implementing our project as a web application we would need to use a form HTML element which will collect the image file(s). This file is then submitted to the ‘/rating/’ route via POST method. The python flask backend verifies it has received a post request and reads the files submitted to the form, if any exist. The submitted photos are appended with a random integer at the end to avoid files with the same name and the photos are moved to specified storage on the server. Photo records are then saved to the database that take the filename and filepath inputs.
 
     def allowed_file(filename):
         return '.' in filename and \
@@ -123,7 +123,7 @@ System requirements include: Flask, Python, HTML
         return redirect('/')
 
 
-For this task, the system will require: HTML, Python, MySQL, an image or a folder, a web server  and Flask.
+For this task, the system will require: HTML, Python, MySQL, an image or a folder, a web server and Flask.
 The system will also require the following code for performing predictions, this code can be found in the repository idealo/image-quality-assessment in the directory src/evaluater/predict.py:
 
          def predict(model, data_generator):
@@ -168,6 +168,8 @@ The system will also require the following code for performing predictions, this
         mycursor.execute(sql)
         mydb.commit()
         
+As the system currently works, after each image is rated, the image file path and the rating are stored in the database, and the user will be directed to the photo gallery web page, but the images that were uploaded to the server will not be displayed. With the rating.
+
 
 ## For Use Case 3, download images:
 Every Image will have a download button around it which will  allow the user to download the image
