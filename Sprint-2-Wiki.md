@@ -311,10 +311,15 @@ The user will be able to filter the images based on their ratings. Specifically,
 
 ### Unit tests:
 1. Upload Images/folder
-- Clicking 'Upload Photos' button which appears in the homepage home.html, sliding bar towards select directory or select files to choose what will be uploaded to the system and click Browse to select files/folder that will be uploaded and check the database table Photo under column file path to see if the images were uploaded to the system successfully.
+    Clicking 'Upload Photos' button which appears in the homepage home.html, sliding bar towards select directory or select files to choose what will be uploaded to the system and click Browse to select files/folder that will be uploaded and check the database table Photo under column file path to see if the images were uploaded to the system successfully.
 2. Rating Images
-- After file(s)/folder has been selected for upload click 'Rate Photos' button to check if the system redirects the user to the photoGallery.html file where the photos are displaying. To check if the images were rated, check the database table Photo under column aesthetic ratings to see if the images were rated.
+    After file(s)/folder has been selected for upload click 'Rate Photos' button to check if the system redirects the user to the photoGallery.html file where the photos are displaying. To check if the images were rated, check the database table Photo under column aesthetic ratings to see if the images were rated.
 3. Download Images
-- Click an image to see if a download is in progress
+    Click an image to see if a download is in progress
 4. Filtering and sorting images by rating
-- On the top of the photoGallery.html page, specify a minimum rating and then see if the images that received less than the specified rating are not displaying in the web page anymore.
+    On the top of the photoGallery.html page, specify a minimum rating and then see if the images that received less than the specified rating are not displaying in the web page anymore.
+
+
+## Technical Challenges
+
+Trouble converting .JPG files to .jpg files, we installed Pillow. Accidentally, we tried converting .jpg files to .jpg which resulting in the creation of a directory. Trouble getting results form image quality assessment system.  We tried getting output via a reference file. However, we could not access the output from within the docker image that the network was running in. To solve this, we installed mysql-connecter through the docker config file. 
