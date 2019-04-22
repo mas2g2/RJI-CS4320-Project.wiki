@@ -12,11 +12,8 @@ The images must be able have additional meta information tagged to them
 The system should return an error if the user tries to upload a non recognized file format
 The system should be able to take in multiple files per upload submission
 
-### Functional Requirement 2: Category Select
 
-The site will display all of the categories the system can process
-The user must only be able to select 1 category for these images to be
-The default category will be other
+We removed the Category Selection Functional Requirement from Sprint 1, since it was too much to implement in one week.
 
 
 ### Use Case 2
