@@ -26,17 +26,17 @@ The user shall be able to download photos
 ### Functional Requirement 1: View Photo Details
 
 Photos are passed to the display as a JSON array
-Array contains file path, file name, technical rating, and aesthetic rating of each image
+Array contains file path and aesthetic rating of each image
 The system will display the submitted images in a grid fashion on the photo gallery page after they have been rated by the neural net image assessment system
-Ratings are displayed as a small overlay on the images
-User can click on each photo to see all info on the photo in a list
+Ratings are displayed in a modal for each images
+User can click on a button below each photo to see all info
 
 ### Functional Requirement 2: Download Photos
 
-On large batches, more photos are dynamically loaded as the user scrolls further down the page via ajax calls to the backend with javascript
-By clicking the download button of each photo, the user can download each photo individually
-The user also has the option to download all of the images at once via a select all checkbox
-They can specify which directory the files will be downloaded to as well
+On large batches, more photos are dynamically loaded as the user scrolls further down the page 
+By clicking on each photo, the user can download each photo individually
+
+We have plans to add a download all button, we were not able to add it this week
 
 
 ### User Case  3
