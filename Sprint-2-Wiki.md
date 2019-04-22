@@ -1,3 +1,5 @@
+Functional Requirements come from Ed McCain
+
 ### Use Case 1
 
 The user can upload images to the site
