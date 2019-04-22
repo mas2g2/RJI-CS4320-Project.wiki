@@ -1,6 +1,66 @@
+Functional Requirements come from Ed McCain
+
+### Use Case 1
+
+The user can upload images to the site
+
+The user can select what category these images are
+
+### Functional Requirement 1: Uploading Images
+
+The system can recognize .jpg and .JPG images
+Converts .JPG files to .jpg
+Directories and multiple files can be uploaded at once
+Files that a user has previously uploaded to server are deleted from the server and database before new photos are uploaded
+Open and closes database connection during this function
+The system should be able to access these images for processing
+A tuple is recorded in the database for each photo that stores the absolute path and user_id
+The system should return an error if the user tries to upload a non recognized file format
+
+
+
+We removed the Category Selection Functional Requirement from Sprint 1, since it was too much to implement in one week.
+
+
+### Use Case 2
+The user shall be able to download photos
+
+### Functional Requirement 1: View Photo Details
+
+Photos are passed to the display as a JSON array
+Array contains file path and aesthetic rating of each image
+The system will display the submitted images in a grid fashion on the photo gallery page after they have been rated by the neural net image assessment system
+Ratings are displayed in a modal for each images
+User can click on a button below each photo to see all info
+
+Goal: display category tag read from exif data and add tag for each image rating
+
+### Functional Requirement 2: Download Photos
+
+On large batches, more photos are dynamically loaded as the user scrolls further down the page 
+By clicking on each photo, the user can download each photo individually
+
+We have plans to add a download all button, we were not able to add it this week
+
+
+### User Case  3
+The user will be able to go through the images that meet the minimum specified rating after they have been submitted and rated before the user chooses which images will be downloaded.
+
+### Functional Requirement 1: Display images
+
+After the user submits the photos, the system will show all of the photos that were submitted along with the rating that the system gave them
+
+### Functional Requirement 2: Set Minimum rating 
+
+The user will be able to specify a rating that each image must have, in an array of checkboxes that the system will use to compare with every image’s quality rating
+
+### Functional Requirement 3: Remove/Hide images that did not achieve minimum rating
+
+The system will compare the rating that each image received with the rating that was specified by the user and it will hide images that failed to achieve the minimum rating. 
+
+
 
 ## ERD Diagram
-The database schema for these entities can be found in file schema.sql
 ![alt text](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/PhotoFilterSystem(1).png)
 
 ## For Use Case 1, uploading/submitting images to the server:
@@ -9,7 +69,7 @@ Input: folder of images or image file(s)
 
 Output: new record created in database and file saved to server
 
-The user needs to submit an image into the system from the system homepage which can be found in the code of HTML file home.html, since we are implementing our project as a web application we would need to use a form HTML element which will collect the image file(s). This file is then submitted to the ‘/rating/’ route via POST method. The python flask backend found in file app.py verifies it has received a post request and reads the files submitted to the form, if any exist. The submitted photos are appended with a random integer at the end to avoid files with the same name and the photos are moved to specified storage on the server. Photo records are then saved to the database that take the filename and filepath inputs.
+The user needs to submit an image, image folder, or multiple images into the system from the system homepage. Since we are implementing our project as a web application we use two form HTML elements which will collect the image file(s) and/or an image folder. These files are then submitted to the ‘/rating/’ route via POST method. The python flask back-end verifies it has received a post request and reads the files submitted to the form, if any exist. We check for a good file name. Before the files are uploaded in full, all the user's previously uploaded files are deleted from the database and server. Files of type .JPG are converted to .jpg files. Photo records are then saved to the database that take the filename and filepath inputs.
 
     def allowed_file(filename):
         return '.' in filename and \
@@ -100,7 +160,7 @@ System requirements include: Flask, Python, HTML
 
  output: json array with technical and aesthetic rating of each picture
 
- When the use finds themselves in the home page, home.html, they will be in a web page with the button Upload Photos, this button when clicked will allow the user to upload a set of images or a folder of images, and then they will be able to click a button labeled Rate Photos which will pass the image(s) through the rating system. The rating system will output an array of json objects that contains the aesthetic rating of each photo. These ratings are then added to the Photo records in the database, where each record contains the file path, filename, and ratings of each file is passed to the ‘/photoGallery/’ template, photoGallery.html. In the '/photoGallery/', the user will be able to see the images that were uploaded. To check the rating for every image, the user will click a button underneath each image, the button is labeled with the text 'More Information'.
+ These .jpg photos are submitted to the neural network image assessment system after the user uploads the image to the server through the home page and  a box comes up with the options to upload a folder of images or a set of image files and the option to Rate Photos. When the user clicks Rate Photos the image(s) will be uploaded and run through the rating system. The rating system will output an array of json objects that contains the aesthetic rating of each photo. These ratings are then added to the Photo records in the database, where each record contains the file path, filename, and ratings of each file is passed to the ‘/photoGallery/’ template. In the '/photoGallery/', the user will be able to see the images that were uploaded. To check the rating for every image, the user will click a button underneath each image, the button is labeled with the text 'More Information'.
 
 
                userPhotosQuery = "SELECT * FROM Photo WHERE user_id="+ user_id
@@ -177,7 +237,9 @@ input: mousedown
 
 output: download to client's machine
 
-The photo gallery template will dynamically load the images that are passed to it from the json object created on the backend after receiving the photo(s) and their ratings. The submitted photos will be displayed in the page photoGallery.html in grid fashion and underneath the photos the user will see a 'More Information button where the user will be able to see the rating that the image was assigned by the predictor. In the case of a large number of files being submitted, batches of files are loaded to the page via AJAX. From here, the user will be be able to download images. A user can click an image's 'More Information' button to view its rating or click on each photo to download individually. The user also has the option to download all of the photos by clicking a download all button at the top of the page, this option is found under the button Search, as the system currently operates this button seems to be unresponsive.
+The photo gallery template will dynamically load the images that are passed to it from the json object created on the backend after receiving the photo ratings. In the case of a large number of files being submitted, batches of files are loaded to the page via AJAX. The photos are displayed in a grid fashion. From here, the user will be be
+able to download images. A user can click an image to view more details about it or click each photo’s download button to download individually. The user also has the optio
+n to select all the photos to download via a checkbox. 
    
     @app.route('/photoGallery/')
     def photo_gallery():
@@ -234,6 +296,10 @@ The photo gallery template will dynamically load the images that are passed to i
      {% endif %}
 
 For this task the system will require: JavaScript, HTML, Python, an image or an image folder, and a web server
+
+
+        
+As the system currently works, after each image is rated, the image file path and the rating are stored in the database, and the user will be directed to the photo gallery web page, but the images that were uploaded to the server will not be displayed. With the rating.
 
 ## For Use Case 4 filtering and sorting through images based on rating:
 Detects which fashion to filter/sort, such as descending/ascending rating, rating zone, etc.
