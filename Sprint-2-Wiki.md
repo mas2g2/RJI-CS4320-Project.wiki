@@ -158,9 +158,9 @@ System requirements include: Flask, Python, HTML
 
  input: image or image folder
 
- output: json array with technical and aesthetic rating of each picture
+ output: photo records are updated in the database with the aesthetic rating
 
- These .jpg photos are submitted to the neural network image assessment system after the user uploads the image to the server through the home page and  a box comes up with the options to upload a folder of images or a set of image files and the option to Rate Photos. When the user clicks Rate Photos the image(s) will be uploaded and run through the rating system. The rating system will output an array of json objects that contains the aesthetic rating of each photo. These ratings are then added to the Photo records in the database, where each record contains the file path, filename, and ratings of each file is passed to the ‘/photoGallery/’ template. In the '/photoGallery/', the user will be able to see the images that were uploaded. To check the rating for every image, the user will click a button underneath each image, the button is labeled with the text 'More Information'.
+These .jpg photos are submitted to the neural network image assessment system after the user uploads the image to the server through the home page and  a box comes up with the options to upload a folder of images or a set of image files and the option to Rate Photos. When the user clicks Rate Photos the image(s) will be uploaded and run through the rating system. The rating system will output an array of json objects that contains the aesthetic rating of each photo. These ratings are then added to the Photo records in the database, where each record contains the file path, filename, and ratings of each file is passed to the ‘/photoGallery/’ template. In the '/photoGallery/', the user will be able to see the images that were uploaded. To check the rating for every image, the user will click a button underneath each image, the button is labeled with the text 'More Information'.
 
 
                userPhotosQuery = "SELECT * FROM Photo WHERE user_id="+ user_id
