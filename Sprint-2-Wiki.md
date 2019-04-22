@@ -48,7 +48,7 @@ After the user submits the photos, the system will show all of the photos that w
 
 ### Functional Requirement 2: Set Minimum rating 
 
-The user will be able to specify a rating that each image must have, in an input text box that the system will use to compare with every image’s quality rating.
+The user will be able to specify a rating that each image must have, in an array of checkboxes that the system will use to compare with every image’s quality rating
 
 ### Functional Requirement 3: Remove/Hide images that did not achieve minimum rating
 
