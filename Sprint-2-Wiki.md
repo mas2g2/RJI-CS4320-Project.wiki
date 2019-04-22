@@ -31,6 +31,8 @@ The system will display the submitted images in a grid fashion on the photo gall
 Ratings are displayed in a modal for each images
 User can click on a button below each photo to see all info
 
+Goal: display category tag read from exif data and add tag for each image rating
+
 ### Functional Requirement 2: Download Photos
 
 On large batches, more photos are dynamically loaded as the user scrolls further down the page 
