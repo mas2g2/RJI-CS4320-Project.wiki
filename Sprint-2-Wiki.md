@@ -6,11 +6,15 @@ The user can select what category these images are
 
 ### Functional Requirement 1: Uploading Images
 
-The system must be able to recognize .jpg images
+The system can recognize .jpg and .JPG images
+Converts .JPG files to .jpg
+Directories and multiple files can be uploaded at once
+Files that a user has previously uploaded to server are deleted from the server and database before new photos are uploaded
+Open and closes database connection during this function
 The system should be able to access these images for processing
-The images must be able have additional meta information tagged to them
+A tuple is recorded in the database for each photo that stores the absolute path and user_id
 The system should return an error if the user tries to upload a non recognized file format
-The system should be able to take in multiple files per upload submission
+
 
 
 We removed the Category Selection Functional Requirement from Sprint 1, since it was too much to implement in one week.
