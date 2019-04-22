@@ -322,4 +322,4 @@ The user will be able to filter the images based on their ratings. Specifically,
 
 ## Technical Challenges
 
-Trouble converting .JPG files to .jpg files, we installed Pillow. Accidentally, we tried converting .jpg files to .jpg which resulting in the creation of a directory. Trouble getting results form image quality assessment system.  We tried getting output via a reference file. However, we could not access the output from within the docker image that the network was running in. To solve this, we installed mysql-connecter through the docker config file. 
+Trouble converting .JPG files to .jpg files, we installed Pillow. Accidentally, we tried converting .jpg files to .jpg which resulting in the creation of a directory. Trouble getting results form image quality assessment system.  We tried getting output via a reference file. However, we could not access the output from within the docker image that the network was running in. To solve this, we installed mysql-connecter through the docker config file. We also had trouble accessing the updated photo records in Flask. We found out that this was because we were not managing our connections properly.
