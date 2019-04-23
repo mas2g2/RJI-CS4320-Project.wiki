@@ -101,18 +101,21 @@ We send a post request to /getRating/ to get photos uploaded by the logged-in us
 
 
 
-### Unit tests:
+## Unit tests:
+
 1. Upload Images/folder function on homepage
     Click 'Upload Photos' button which appears in the homepage home.html,
     Try submitting no images, many images, none image files, corrupt images, etc.
     Reference Photo table in the database and the upload folder on the server to see how submissions are handled for good and bad inputs.
 
 2. Rating Images
-    After file(s)/folder has been selected for upload click 'Rate Photos' button to check if the system redirects the user to the photoGallery.html file where the photos are displaying. To check if the images were rated, check the database table Photo under column aesthetic ratings to see if the images were rated.
+    Run the shell command directly on the server to test how the image quality assessment network handles different images. Time individual file uploads and folder uploads. Reference the database to see if the Photo records are updated appropriately with the records. 
+    
 3. Download Images
-    Click an image to see if a download is in progress
+    Click each image to see if a download option is given
+
 4. Filtering and sorting images by rating
-    On the top of the photoGallery.html page, specify a minimum rating and then see if the images that received less than the specified rating are not displaying in the web page anymore.
+    On the Photo Gallery page, specify a minimum rating and then see if the images that are received surpass the specified rating.
 
 ## Technical Challenges
 
