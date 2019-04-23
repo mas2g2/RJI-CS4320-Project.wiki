@@ -79,6 +79,26 @@ We send a post request to /getRating/ to get photos uploaded by the logged-in us
 [mySQL Schema](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/schema.sql)
 
 
+## Edited/New Files
+
+1. [app.py](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/app.py)
+
+2. [Photo Gallery View](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/templates/photoGallery.html)
+
+3. [Home Page](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/templates/home.html)
+
+4. [Neural Net Directory](https://github.com/mas2g2/RJI-CS4320-Project/tree/master/image-quality-assessment)
+
+5. [Photo File Location](https://github.com/mas2g2/RJI-CS4320-Project/tree/master/static/img/tmp)
+
+6. [JS file](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/static/scripts/myScript.js)
+
+7. [Stylesheet 1](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/static/styles/stylesheet.css)
+
+8. [Stylesheet 2](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/static/styles/myStyle.css)
+
+
+
 ### Unit tests:
 1. Upload Images/folder function on homepage
     Click 'Upload Photos' button which appears in the homepage home.html,
@@ -91,7 +111,6 @@ We send a post request to /getRating/ to get photos uploaded by the logged-in us
     Click an image to see if a download is in progress
 4. Filtering and sorting images by rating
     On the top of the photoGallery.html page, specify a minimum rating and then see if the images that received less than the specified rating are not displaying in the web page anymore.
-
 
 ## Technical Challenges
 
