@@ -48,15 +48,13 @@ The user will be able to go through the images that meet the minimum specified r
 
 ### Functional Requirement 1: Display images
 
-After the user submits the photos, the system will show all of the photos that were submitted along with the rating that the system gave them
+After the user submits the photos, the system will show all of the photos that were submitted along with the rating that the system gave them. This is done by querying the database for Photos uploaded by the logged-in user. The results are then passed to the user interface as json and displayed using jinja2 syntax
 
-### Functional Requirement 2: Set Minimum rating 
+### Functional Requirement 2: Set Minimum rating and Remove/Hide images that did not achieve minimum rating
 
-The user will be able to specify a rating that each image must have, in an array of checkboxes that the system will use to compare with every image’s quality rating
-
-### Functional Requirement 3: Remove/Hide images that did not achieve minimum rating
-
+The user will be able to specify a rating that each image must have, in an array of check boxes that the system will use to compare with every image’s quality rating
 The system will compare the rating that each image received with the rating that was specified by the user and it will hide images that failed to achieve the minimum rating. 
+We send a post request to /getRating/ to get photos uploaded by the logged-in user that are rated above the set minimum.
 
 
 
