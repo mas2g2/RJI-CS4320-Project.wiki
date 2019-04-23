@@ -260,38 +260,42 @@ The photo gallery template will dynamically load the images that are passed to i
      <div class="container-fluid prevwebpage" id="graphicstage">
 
      {% if userPhotos %}
-          {% set count = 1 %}
-          {% for photo_row in userPhotos | batch(4, '&nbsp;') %}
-         <div class="row showcaserow  wow fadeIn">
-              {% for photo in photo_row %}
-             <div class="col-md-3">
-                 <a class="download" href="{{'../' + photo['relativePath']}}" download="{{'../' + photo['relativePath']}}"><p class="center"><img src="{{'../' + photo['relativePath']}}" alt="Image: {{ '../' + photo['relativePath']}}" class="img-responsive centerimg previewborder"></p></a><br>
-                 <p class="center"><button type="button" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#img{{count}}">More Information"</button></p>
+        {% set count = 1 %}
+        {% for photo_row in userPhotos | batch(4, '&nbsp;')  | sort(attribute='Rating')%}
+        <div class="row showcaserow  wow fadeIn">
+            {% for photo in photo_row %}
+            {% if photo['Rating'] > imgr %}
+            <div class="col-md-3">
+                <a class="download" href="{{'../' + photo['relativePath']}}" download="{{'../' + photo['relativePath']}}"><p class="center"><img src="{{'../' + photo['relativePath']}}" alt="Image: {{ '../' + photo['relativePath']}}" class="img-responsive centerimg previewborder"></p></a><br>
+                <p class="center"><button type="button" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#img{{count}}">
+                  More Information
+                </button></p>
 
-                  <div class="modal fade" id="img{{count}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
-                   <div class="modal-dialog" role="document">
-                <div class="modal-content">
-                  <div class="modal-header">
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
-                    <h4 class="modal-title center pmodal" id="myModalLabel">Image Submited by [USERNAME]</h4>
-                  </div>
-                  <div class="modal-body">
-                    <p class="pmodal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel justo sit amet arcu auctor hendrerit. Vestibulum ornare eget libero eget lacinia. Suspendisse potenti. Suspendisse aliquam libero non lectus accumsan, et luctus quam pretium. Etiam suscipit erat eget erat mattis.</p>
-                      <p class="pmodal">Category: [CATEGORY]</p>
-                      <p class="pmodal">Rating: {{photo['Rating']}}</p>
-                  </div>
-                  <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                <div class="modal fade" id="img{{count}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title center pmodal" id="myModalLabel">Image Submited by [USERNAME]</h4>
+                      </div>
+                      <div class="modal-body">
+                        <p class="pmodal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel justo sit amet arcu auctor hendrerit. Vestibulum ornare eget libero eget lacinia. Suspendisse potenti. Suspendisse aliquam libero non lectus accumsan, et luctus quam pretium. Etiam suscipit erat eget erat mattis.</p>
+                          <p class="pmodal">Category: [CATEGORY]</p>
+                          <p class="pmodal">Rating: {{photo['Rating']}}</p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </div>
             </div>
+            {% endif %}
+            {% set count = count + 1 %}
+            {% endfor %}
         </div>
-        {% set count = count + 1 %}
         {% endfor %}
-         </div>
-        {% endfor %} 
-     {% endif %}
+    {% endif %} 
 
 For this task the system will require: JavaScript, HTML, Python, an image or an image folder, and a web server
 
