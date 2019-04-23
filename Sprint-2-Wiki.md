@@ -4,8 +4,6 @@ Functional Requirements come from Ed McCain
 
 The user can upload images to the site
 
-The user can select what category these images are
-
 ### Functional Requirement 1: Uploading Images
 
 The system can recognize .jpg and .JPG images
