@@ -72,9 +72,11 @@ We send a post request to /getRating/ to get photos uploaded by the logged-in us
 ## ERD Diagram
 ![alt text](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/PhotoFilterSystem(1).png)
 
+## Design Document
 
 [Sprint 2 Design Document](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/Sprint2DesignDoc.md)
 
+## SQL Schema
 
 [mySQL Schema](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/schema.sql)
 
