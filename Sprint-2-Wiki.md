@@ -1,6 +1,8 @@
 
 [LINK TO WEB INTERFACE](http://3.14.73.158/)
 
+[View Images](http://3.14.73.158/photoGallery/)
+
 Functional Requirements come from Ed McCain
 
 ## Use Case 1
