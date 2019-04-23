@@ -375,8 +375,11 @@ The user will be able to filter the images based on their ratings. Specifically,
 
 
 ### Unit tests:
-1. Upload Images/folder
-    Clicking 'Upload Photos' button which appears in the homepage home.html, sliding bar towards select directory or select files to choose what will be uploaded to the system and click Browse to select files/folder that will be uploaded and check the database table Photo under column file path to see if the images were uploaded to the system successfully.
+1. Upload Images/folder function on homepage
+    Click 'Upload Photos' button which appears in the homepage home.html,
+    Try submitting no images, many images, none image files, corrupt images, etc.
+    Reference Photo table in the database and the upload folder on the server to see how submissions are handled for good and bad inputs.
+
 2. Rating Images
     After file(s)/folder has been selected for upload click 'Rate Photos' button to check if the system redirects the user to the photoGallery.html file where the photos are displaying. To check if the images were rated, check the database table Photo under column aesthetic ratings to see if the images were rated.
 3. Download Images
