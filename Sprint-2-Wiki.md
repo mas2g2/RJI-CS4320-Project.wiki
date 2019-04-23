@@ -132,3 +132,8 @@ Trouble converting .JPG files to .jpg files, we installed Pillow. Accidentally, 
 3. Clean-up code base
 
 4. Implement more security features
+
+
+Could not rate all 100 images as requested, since we have run out of space on our server and more space would cost more money.
+
+We will look into freeing space this coming week.
