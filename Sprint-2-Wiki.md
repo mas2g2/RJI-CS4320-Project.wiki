@@ -75,6 +75,10 @@ We send a post request to /getRating/ to get photos uploaded by the logged-in us
 
 [Sprint 2 Design Document](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/Sprint2DesignDoc.md)
 
+
+[mySQL Schema](https://github.com/mas2g2/RJI-CS4320-Project/blob/master/schema.sql)
+
+
 ### Unit tests:
 1. Upload Images/folder function on homepage
     Click 'Upload Photos' button which appears in the homepage home.html,
