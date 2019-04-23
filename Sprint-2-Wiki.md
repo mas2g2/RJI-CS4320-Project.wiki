@@ -128,3 +128,7 @@ Trouble converting .JPG files to .jpg files, we installed Pillow. Accidentally, 
 1. Adding a tag with the rating to each photo.
 
 2. Providing the user with the option to put "keep" or "toss" tags on each image and use this in a supervised machine learning model
+
+3. Clean-up code base
+
+4. Implement more security features
