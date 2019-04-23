@@ -312,6 +312,61 @@ Detects which fashion to filter/sort, such as descending/ascending rating, ratin
 
 The user will be able to filter the images based on their ratings. Specifically, the user can filter the displayed results by selecting a minimum rating. Photos that are below the threshold are hidden from the display. For this task the system will require HTML and JavaScript.
 
+              <form action="/getRating/" method="POST">
+                  <input type="radio" name="imgrating" id="imgr0" value="0" checked> 0    
+                  <input type="radio" name="imgrating" id="imgr1" value="1"> 1
+                  <input type="radio" name="imgrating" id="imgr2" value="2"> 2
+                  <input type="radio" name="imgrating" id="imgr3" value="3"> 3
+                  <input type="radio" name="imgrating" id="imgr4" value="4"> 4
+                  <input type="radio" name="imgrating" id="imgr5" value="5"> 5
+                  <input type="radio" name="imgrating" id="imgr6" value="6"> 6
+                  <input type="radio" name="imgrating" id="imgr7" value="7"> 7
+                  <input type="radio" name="imgrating" id="imgr8" value="8"> 8
+                  <input type="radio" name="imgrating" id="imgr9" value="9"> 9
+                  <input type="radio" name="imgrating" id="imgr10" value="10"> 10
+                    <input class="btn downloadbtn" type="submit" value="Submit">
+                </form>
+
+
+
+    {% if userPhotos %}
+        {% set count = 1 %}
+        {% for photo_row in userPhotos | batch(4, '&nbsp;')  | sort(attribute='Rating')%}
+        <div class="row showcaserow  wow fadeIn">
+            {% for photo in photo_row %}
+            {% if photo['Rating'] > imgr %}
+            <div class="col-md-3">
+                <a class="download" href="{{'../' + photo['relativePath']}}" download="{{'../' + photo['relativePath']}}"><p class="center"><img src="{{'../' + photo['relativePath']}}" alt="Image: {{ '../' + photo['relativePath']}}" class="img-responsive centerimg previewborder"></p></a><br>
+                <p class="center"><button type="button" class="btn btn-primary btn-lg" data-toggle="modal" data-target="#img{{count}}">
+                  More Information
+                </button></p>
+
+                <div class="modal fade" id="img{{count}}" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+                  <div class="modal-dialog" role="document">
+                    <div class="modal-content">
+                      <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                        <h4 class="modal-title center pmodal" id="myModalLabel">Image Submited by [USERNAME]</h4>
+                      </div>
+                      <div class="modal-body">
+                        <p class="pmodal">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec vel justo sit amet arcu auctor hendrerit. Vestibulum ornare eget libero eget lacinia. Suspendisse potenti. Suspendisse aliquam libero non lectus accumsan, et luctus quam pretium. Etiam suscipit erat eget erat mattis.</p>
+                          <p class="pmodal">Category: [CATEGORY]</p>
+                          <p class="pmodal">Rating: {{photo['Rating']}}</p>
+                      </div>
+                      <div class="modal-footer">
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </div>
+            {% endif %}
+            {% set count = count + 1 %}
+            {% endfor %}
+        </div>
+        {% endfor %}
+    {% endif %}
+
 
 ### Unit tests:
 1. Upload Images/folder
