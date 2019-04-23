@@ -3,7 +3,7 @@
 
 Functional Requirements come from Ed McCain
 
-### Use Case 1
+## Use Case 1
 
 The user can upload images to the site
 
@@ -24,7 +24,7 @@ We removed the Category Selection Functional Requirement from Sprint 1, since it
 
 
 
-### Use Case 2
+## Use Case 2
 
 The user submitted images are sent to our image quality assessment neural network for rating
 
@@ -33,7 +33,8 @@ The user submitted images are sent to our image quality assessment neural networ
 The uploaded images are used to run a shell command from python that executes the image quality assessment model in a docker container. The results for each photo are used to update the corresponding photo record in the database from image-quality-assessment/src/evaluator/predict.py file.
 
 
-### Use Case 3
+## Use Case 3
+
 The user shall be able to download photos
 
 ### Functional Requirement 1: View Photo Details
@@ -54,7 +55,8 @@ By clicking on each photo, the user can download each photo individually
 We have plans to add a download all button, we were not able to add it this week
 
 
-### User Case  4
+## User Case  4
+
 The user will be able to go through the images that meet the minimum specified rating after they have been submitted and rated before the user chooses which images will be downloaded.
 
 ### Functional Requirement 1: Display images
